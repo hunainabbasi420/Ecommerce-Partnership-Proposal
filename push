@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RedDev | Ecommerce Partnership</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --red:#c4161c;
+  --dark:#111;
+  --gray:#f6f6f6;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background:#fff;
+  color:#222;
+  line-height:1.7;
+}
+
+.container {
+  max-width:1200px;
+  margin:auto;
+  padding:80px 20px;
+}
+
+h1,h2,h3 { color:var(--red); }
+
+h1 { font-size:46px; }
+h2 { font-size:34px; margin-bottom:20px; }
+h3 { font-size:22px; margin-bottom:10px; }
+
+p { font-size:17px; color:#444; }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg,#fff 60%,#fbe9ea 40%);
+  padding:100px 20px;
+  text-align:center;
+}
+
+.hero p {
+  margin-top:20px;
+  font-size:19px;
+}
+
+/* SECTIONS */
+.section { margin-bottom:90px; }
+
+.card {
+  background:#fff;
+  border-radius:12px;
+  padding:40px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.06);
+  border-top:6px solid var(--red);
+}
+
+/* GRID */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+
+/* STEPS */
+.step {
+  background:var(--gray);
+  padding:30px;
+  border-radius:10px;
+  text-align:center;
+}
+
+/* LISTS */
+ul { margin-top:15px; padding-left:20px; }
+ul li { margin-bottom:10px; }
+
+/* REVENUE */
+.revenue {
+  background:var(--red);
+  color:#fff;
+  padding:80px 20px;
+}
+
+.revenue h2,
+.revenue p,
+.revenue li { color:#fff; }
+
+/* CTA */
+.cta {
+  background:var(--dark);
+  color:#fff;
+  text-align:center;
+  padding:90px 20px;
+}
+
+.cta p { color:#ddd; }
+
+/* CONTACT BAR */
+.contact-bar {
+  background:#111;
+  color:#eee;
+  max-width:800px;
+  margin:40px auto 0;
+  padding:30px;
+  border-radius:12px;
+  text-align:left;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.contact-bar h3 {
+  color:var(--red);
+  margin-bottom:15px;
+}
+
+.contact-bar p {
+  margin-bottom:10px;
+  font-size:16px;
+  color:#ddd;
+}
+
+.contact-bar strong {
+  color:#fff;
+}
+
+/* FOOTER */
+footer {
+  background:#000;
+  color:#aaa;
+  text-align:center;
+  padding:25px;
+  font-size:14px;
+}
+
+@media(max-width:768px){
+  h1{font-size:36px;}
+  h2{font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Own a Profitable Ecommerce Business</h1>
+  <h1><span style="color:#c4161c;">Without Managing Daily Operations</span></h1>
+  <p>
+    RedDev offers a fully managed ecommerce partnership where
+    <strong>you own the accounts & profits</strong>.
+  </p>
+</section>
+
+<div class="container">
+
+<!-- OUR PROPOSAL -->
+<section class="section">
+  <div class="card">
+    <h2>Our Proposal</h2>
+    <p>
+      We provide a <strong>done-for-you ecommerce service</strong> designed for
+      business owners and investors targeting the US and global markets.
+      Your role is simple:
+    </p>
+
+    <ul>
+      <li>Create ecommerce seller accounts (Amazon, eBay, Shopify, Noon, Lazada, etc.)</li>
+      <li>Provide secure access and required business details</li>
+    </ul>
+
+    <p style="margin-top:20px;">
+      Once access is granted, <strong>RedDev takes full responsibility</strong>
+      for managing, operating, and scaling the business end-to-end.
+    </p>
+
+    <ul>
+      <li>Advanced product research & market validation</li>
+      <li>High-conversion listings & SEO optimization</li>
+      <li>Professional store setup, branding & UI design</li>
+      <li>Inventory, fulfillment & order management</li>
+      <li>Customer support, feedback & account health protection</li>
+      <li>Paid ads, promotions & revenue scaling strategies</li>
+      <li>Continuous testing, optimization & growth reporting</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <h2 style="text-align:center;">How the Partnership Works</h2>
+  <div class="grid">
+    <div class="step">
+      <h3>1. Account Setup</h3>
+      <p>You create ecommerce seller accounts under your ownership.</p>
+    </div>
+    <div class="step">
+      <h3>2. Operations by RedDev</h3>
+      <p>We manage listings, ads, customers & daily operations.</p>
+    </div>
+    <div class="step">
+      <h3>3. Scaling & Optimization</h3>
+      <p>We reinvest profits and scale revenue sustainably.</p>
+    </div>
+    <div class="step">
+      <h3>4. Profit Distribution</h3>
+      <p>Net profits shared transparently on agreed percentages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SALES PERFORMANCE -->
+<section class="section">
+  <h2 style="text-align:center;">Multi-Platform Sales Growth</h2>
+  <div class="card">
+    <canvas id="salesChart" height="120"></canvas>
+  </div>
+</section>
+
+</div>
+
+<!-- REVENUE MODEL -->
+<section class="revenue">
+  <div class="container">
+    <h2>Revenue & Profit Model</h2>
+    <p>
+      Low-risk, transparent and performance-driven partnership.
+    </p>
+
+    <ul style="list-style:none; padding-left:0; margin-top:30px;">
+      <li>✔ Profits shared on mutually agreed percentages</li>
+      <li>✔ No daily operational involvement from your side</li>
+      <li>✔ Full dashboards, reporting & transparency</li>
+      <li>✔ Aligned incentives — we grow when you grow</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTA + CONTACT -->
+<section class="cta">
+  <h2>Book a Free Consultation</h2>
+  <p>
+    Interested in owning a hands-free ecommerce asset?
+    Reach out directly using the details below.
+  </p>
+
+  <div class="contact-bar">
+    <h3>Contact Details</h3>
+    <p><strong>Name:</strong> Hunain Mubashir Abbasi</p>
+    <p><strong>Role:</strong> CBO & Co-Founder, RedDev Software House</p>
+    <p><strong>Email:</strong> hunainabbasi420@gmail.com</p>
+    <p><strong>Website:</strong> www.reddev.us</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 RedDev Software House — Ecommerce, SaaS & Automation Experts
+</footer>
+
+<!-- CHART SCRIPT -->
+<script>
+const ctx = document.getElementById('salesChart').getContext('2d');
+
+new Chart(ctx,{
+  type:'line',
+  data:{
+    labels:['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets:[
+      { label:'Amazon', data:[18000,26000,34000,45000,59000,72000], borderColor:'#c4161c', tension:0.4 },
+      { label:'eBay', data:[9000,13000,17000,24000,31000,39000], borderColor:'#111', tension:0.4 },
+      { label:'Walmart', data:[6000,10000,15000,21000,28000,36000], borderColor:'#2a7fff', tension:0.4 },
+      { label:'Shopify', data:[7000,12000,19000,28000,38000,50000], borderColor:'#00a36c', tension:0.4 }
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{ legend:{ position:'top' }},
+    scales:{
+      y:{
+        beginAtZero:true,
+        ticks:{ callback:v=>'$'+v.toLocaleString() }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
